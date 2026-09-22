@@ -1140,30 +1140,30 @@
   "nordicSpain": {
     "meta": {
       "title": "Spanish Digital Compliance for Nordic Companies | Asa Eriksson",
-      "description": "Most Nordic companies entering Spain launch a translated site that is not legally compliant. I build Spanish digital presence that is legally sound, accessible and reads as local — accessibility (Ley 11/2023, WCAG 2.2 AA), LSSI-CE, LOPDGDD and cookie consent.",
+      "description": "Spanish digital law changed in June 2025. I help Nordic companies operating in Spain meet what Spain actually requires — accessibility (Ley 11/2023, WCAG 2.2 AA), LSSI-CE, LOPDGDD and cookie consent — with a site that reads as local, not translated.",
       "ogAlt": "Asa Eriksson — Spanish digital compliance for Nordic companies"
     },
     "hero": {
-      "title": "Your Spanish website is probably breaking Spanish law.",
-      "lead": "Most Nordic companies entering Spain launch a translated version of their home site. It looks fine. It is usually not compliant — and since June 2025, that carries real financial risk.",
-      "body": "I help Nordic companies build a Spanish digital presence that is legally sound, accessible, and reads as local rather than translated.",
-      "cta": "Request a free compliance check",
+      "title": "Spanish digital law changed in June 2025. Most Nordic sites haven't.",
+      "lead": "Ley 11/2023 extended accessibility obligations to private companies on 28 June 2025, and the Spanish disclosure and cookie rules already went further than GDPR alone. Most Nordic companies in Spain are running a site that met the requirements when it launched and doesn't now.",
+      "body": "Most people who understand Spanish digital compliance can't build. Most people who can build don't understand the Spanish market. That gap is where I work.",
+      "cta": "Get a free compliance scan",
       "secondaryCta": "See what I check"
     },
     "problem": {
-      "title": "Three things Nordic companies get wrong in Spain",
+      "title": "Three things that catch Nordic companies out",
       "items": {
         "eu": {
-          "title": "They assume EU-wide compliance is enough.",
-          "body": "GDPR is European. LSSI-CE, LOPDGDD and the AEPD's cookie criteria are Spanish, and they are stricter and more specifically enforced than most Nordic companies expect. A cookie banner that passes in Stockholm frequently fails in Madrid."
+          "title": "EU-wide compliance isn't Spanish compliance",
+          "body": "GDPR is European. LSSI-CE, LOPDGDD and the AEPD's cookie criteria are Spanish — stricter, more specific, and more actively enforced than most Nordic companies expect. A cookie banner that passes in Stockholm frequently fails in Madrid."
         },
         "accessibility": {
-          "title": "They don't know accessibility became mandatory.",
-          "body": "Ley 11/2023 transposed the European Accessibility Act into Spanish law, effective 28 June 2025. Obligations now extend to private companies — e-commerce, banking, booking platforms, passenger transport. The standard is WCAG 2.2 AA. Sanctions run from €301 to €1,000,000. Very few private Spanish websites currently meet it."
+          "title": "Accessibility stopped being optional in June 2025",
+          "body": "Ley 11/2023 transposed the European Accessibility Act into Spanish law, effective 28 June 2025. Obligations now reach private companies — e-commerce, banking, booking platforms, passenger transport. The standard is WCAG 2.2 AA, and very few private Spanish sites currently meet it. Sanctions scale with severity; on the cookie side, the AEPD publishes its decisions and has been issuing them for years."
         },
         "localise": {
-          "title": "They translate instead of localise.",
-          "body": "Spanish B2B buyers read a translated site as a foreign company testing the market. Missing NIF and physical address, no Bizum, formal register wrong for the audience, a contact form nobody answers in August — each one costs conversions in ways analytics won't show you."
+          "title": "Translated and localised are not the same thing",
+          "body": "Spanish B2B buyers read a translated site as a foreign company testing the market. A missing NIF and physical address, no Bizum, a register of formality wrong for the audience, a contact form nobody answers in August — each one costs conversions in ways analytics won't show you."
         }
       }
     },
@@ -1174,54 +1174,54 @@
         "scan": {
           "price": "Free",
           "name": "Compliance Scan",
-          "body": "I review your Spanish site against ten criteria: legal identification under LSSI-CE, cookie consent, privacy policy, data residency, and five WCAG 2.2 AA checks. You get a report in plain language, in Swedish, English or Spanish. Works on any website — WordPress, Wix, Angular, custom. No access to your systems required.",
-          "note": ""
+          "body": "I review your Spanish site against ten criteria: legal identification under LSSI-CE, cookie consent, privacy policy, data residency, and five WCAG 2.2 AA checks. You get a plain-language report in Swedish, English or Spanish. Works on any site — WordPress, Wix, Angular, custom.",
+          "note": "No access to your systems. No call required. Three working days."
         },
         "report": {
           "price": "€249",
           "name": "Compliance Report",
-          "body": "A full manual audit: prioritised findings, an assessment of where your real exposure sits, and a fix roadmap you can hand to any developer — including your own. Fully credited against a remediation project if you go ahead with me.",
-          "note": ""
+          "body": "A full manual audit: prioritised findings, an honest assessment of where your real exposure sits, and a fix roadmap you can hand to any developer — including your own.",
+          "note": "Credited in full against a remediation project."
         },
         "remediation": {
           "price": "From €2,500",
           "name": "Remediation",
-          "body": "Implementing the fixes on your existing site. Accessibility, cookie consent, the legal layer, data handling. Your stack, not mine.",
-          "note": ""
+          "body": "Implementing the fixes on the site you already have. Accessibility, cookie consent, the legal layer, data handling.",
+          "note": "Your stack, not mine."
         },
         "launch": {
           "price": "From €6,000",
           "name": "Spanish Market Launch",
           "body": "A new Spanish presence, built properly: bilingual, compliant, accessible, with a CMS your Spanish team can actually use. Commercial layer included — IVA handling, Verifactu-ready invoicing, Bizum.",
-          "note": ""
+          "note": "Typically six to ten weeks."
         },
         "ai": {
           "price": "From €3,000",
           "name": "AI Implementation",
-          "body": "Spanish-language content at volume without hiring a Spanish content team. AI writing assistants inside your CMS, automated document generation, customer-facing assistants. I build these in production, not as demos.",
-          "note": ""
+          "body": "Spanish-language content at volume without hiring a Spanish content team. AI writing assistants inside your CMS, automated document generation, customer-facing assistants.",
+          "note": "Built in production, not as demos."
         },
         "ongoing": {
           "price": "From €300/month",
           "name": "Ongoing Compliance",
           "body": "Spanish digital law keeps moving. Quarterly re-scan, changes flagged, small fixes included.",
-          "note": ""
+          "note": "Cancel any quarter."
         }
       }
     },
     "legal": {
       "title": "How the legal side works",
       "p1": "I'm an engineer, not a lawyer, and I don't pretend otherwise.",
-      "p2": "Your legal texts — aviso legal, privacy policy, cookie policy — are drafted and certified by a Spanish lawyer specialised in digital compliance, working as part of my delivery team. Her fee appears as a transparent line item in your quote.",
-      "p3": "I implement. She certifies. You get both, and neither of us is working outside our competence."
+      "p2": "Your legal texts — legal notice, privacy policy, cookie policy, form consent clauses — are drafted by Asesores & Consultores Privacydat, S.L., a Barcelona consultancy specialising in RGPD, LOPDGDD and LSSI-CE, working as part of my delivery team. Their fee appears as a transparent line item in your quote.",
+      "p3": "They draft. I implement. That handover is where most compliance projects fail — the texts arrive as a document, and nobody integrates them correctly into the site. If your case needs a lawyer's opinion rather than a compliance specialist's, I'll tell you and bring one in."
     },
     "whyMe": {
       "title": "Why me",
       "p1": "I'm Swedish, I've lived and worked in Barcelona for over twenty years, and I've spent most of that time on both sides of this bridge.",
-      "p2": "I ran the Swedish-Spanish Chamber of Commerce in Barcelona from 2014 to 2017, where my job was to make a Spanish organisation work for Nordic companies. Before that, aerospace R&D at Rolls-Royce and twelve years in aviation. Since 2018 I've been building software — most recently as a senior frontend engineer on enterprise projects, and now independently, focused on AI product work.",
+      "p2": "I ran the Swedish-Spanish Chamber of Commerce in Barcelona from 2014 to 2017, where my job was making a Spanish organisation work for Nordic companies. Before that, naval R&D at Rolls-Royce and nine years in aviation. Since 2018 I've been building software — most recently as a senior frontend engineer on enterprise projects, now independently, focused on AI product work.",
       "p3": "Which means I can sit in a Swedish board call in the morning and a Spanish supplier meeting in the afternoon, and I know why those two conversations need to be run differently.",
-      "p4": "Most people who understand Spanish digital compliance can't build. Most people who can build don't understand the Spanish market. That gap is where I work.",
-      "portraitAlt": "Åsa Eriksson"
+      "p4": "It also means I've read the regulations in Spanish and shipped the code that satisfies them. Those are usually two different people.",
+      "portraitAlt": "Åsa Eriksson, Spanish digital compliance consultant in Barcelona"
     },
     "proof": {
       "title": "Proof",
@@ -1239,7 +1239,7 @@
         },
         "small": {
           "question": "Does this apply to us? We're small.",
-          "answer": "The accessibility obligations under Ley 11/2023 generally exempt companies under 10 employees. RGPD, LOPDGDD and the Spanish cookie rules do not exempt anyone. Small companies still need the legal layer."
+          "answer": "The accessibility obligations under Ley 11/2023 generally exempt companies under 10 employees. RGPD, LOPDGDD and the Spanish cookie rules exempt nobody. Small companies still need the legal layer."
         },
         "outsideBarcelona": {
           "question": "Do you work outside Barcelona?",
@@ -1248,16 +1248,25 @@
         "notNordic": {
           "question": "We're not Nordic. Can you still help?",
           "answer": "Yes. The compliance work is the same for any foreign company entering Spain. The Nordic part is just where I'm most useful on the cultural side."
+        },
+        "ownAgency": {
+          "question": "We already have an agency. Can you work with them?",
+          "answer": "Often that's the best arrangement. I audit, specify and hand over; they implement. The report is written so any competent developer can act on it without me."
+        },
+        "languages": {
+          "question": "What language will we work in?",
+          "answer": "Swedish, English or Spanish — your choice, including written deliverables. I'm native in Swedish and Spanish."
         }
       }
     },
     "closing": {
       "title": "Find out where you stand",
-      "p1": "Send me your URL. I'll review your Spanish site and send you an honest report on what's compliant, what isn't, and what it would cost to fix.",
+      "p1": "Send me your URL. I'll review your Spanish site and tell you honestly what's compliant, what isn't, and what it would cost to fix.",
       "p2": "No sales call required. If the report is all you need, take it and go.",
+      "p3": "I read every message myself and reply within one working day.",
       "emailIntro": "Or email me directly:",
       "email": "info@asaeriksson.com",
-      "cta": "Get in touch"
+      "cta": "Get my free scan"
     }
   }
 }

@@ -1135,5 +1135,137 @@
       "successTitle": "Mensaje recibido",
       "successBody": "Gracias — tu mensaje ha llegado. Te responderé personalmente, normalmente en un plazo de dos días laborables."
     }
+  },
+  "nordicSpain": {
+    "meta": {
+      "title": "Cumplimiento digital en España para empresas nórdicas | Åsa Eriksson",
+      "description": "La legislación digital española cambió en junio de 2025. Ayudo a empresas nórdicas que operan en España a cumplir con lo que realmente exige la normativa española: accesibilidad (Ley 11/2023, WCAG 2.2 AA), LSSI-CE, LOPDGDD y consentimiento de cookies, con una web que se percibe como local, no como una traducción.",
+      "ogAlt": "Åsa Eriksson — cumplimiento digital en España para empresas nórdicas"
+    },
+    "hero": {
+      "title": "La legislación digital española cambió en junio de 2025. La mayoría de las webs nórdicas, no.",
+      "lead": "La Ley 11/2023 amplió las obligaciones de accesibilidad a las empresas privadas el 28 de junio de 2025, y las normas españolas sobre información y cookies ya iban más allá de lo exigido únicamente por el RGPD. Muchas empresas nórdicas en España siguen utilizando una web que cumplía los requisitos cuando se lanzó, pero que ya no los cumple.",
+      "body": "La mayoría de las personas que conocen bien la normativa digital española no saben desarrollar webs. Y la mayoría de quienes saben desarrollar webs no conocen el mercado español. Ahí es donde entro yo.",
+      "cta": "Solicita un análisis gratuito de cumplimiento",
+      "secondaryCta": "Ver qué reviso"
+    },
+    "problem": {
+      "title": "Tres aspectos que suelen pasar por alto las empresas nórdicas",
+      "items": {
+        "eu": {
+          "title": "Cumplir con la normativa europea no significa cumplir con la normativa española",
+          "body": "El RGPD es europeo. La LSSI-CE, la LOPDGDD y los criterios de la AEPD sobre cookies son españoles: más estrictos, más específicos y aplicados de forma más activa de lo que muchas empresas nórdicas esperan. Un banner de cookies que cumple en Estocolmo puede no cumplir en Madrid."
+        },
+        "accessibility": {
+          "title": "La accesibilidad dejó de ser opcional en junio de 2025",
+          "body": "La Ley 11/2023 incorporó al ordenamiento español la European Accessibility Act, con efectos desde el 28 de junio de 2025. Las obligaciones alcanzan ahora también a empresas privadas: comercio electrónico, banca, plataformas de reservas y transporte de pasajeros. El estándar es WCAG 2.2 AA, y actualmente muy pocas webs privadas en España lo cumplen por completo. Las sanciones dependen de la gravedad de la infracción; en materia de cookies, la AEPD publica sus resoluciones y lleva años aplicando sanciones."
+        },
+        "localise": {
+          "title": "Traducir y adaptar una web al mercado español no es lo mismo",
+          "body": "Los compradores B2B españoles perciben una web simplemente traducida como la de una empresa extranjera que está probando el mercado. No indicar el NIF o una dirección física, no ofrecer Bizum, utilizar un nivel de formalidad que no encaja con el público o tener un formulario de contacto que nadie responde durante agosto: cada uno de estos detalles puede hacer perder conversiones de formas que las analíticas no siempre muestran."
+        }
+      }
+    },
+    "services": {
+      "title": "Empieza donde estás",
+      "priceLabel": "Precio",
+      "tiers": {
+        "scan": {
+          "price": "Gratis",
+          "name": "Análisis de cumplimiento",
+          "body": "Reviso tu web española según diez criterios: identificación legal conforme a la LSSI-CE, consentimiento de cookies, política de privacidad, ubicación de los datos y cinco comprobaciones de WCAG 2.2 AA. Recibirás un informe claro y fácil de entender en sueco, inglés o español. Funciona con cualquier web: WordPress, Wix, Angular o desarrollos a medida.",
+          "note": "No necesito acceso a tus sistemas. No hace falta ninguna llamada. Tres días laborables."
+        },
+        "report": {
+          "price": "249 €",
+          "name": "Informe de cumplimiento",
+          "body": "Una auditoría manual completa: problemas priorizados, una valoración honesta de dónde está realmente tu exposición al riesgo y una hoja de ruta para solucionar los problemas que puedes entregar a cualquier desarrollador, incluido el tuyo.",
+          "note": "El importe se descuenta íntegramente de un proyecto de corrección."
+        },
+        "remediation": {
+          "price": "Desde 2.500 €",
+          "name": "Corrección y adaptación",
+          "body": "Implemento las correcciones necesarias directamente en la web que ya tienes: accesibilidad, consentimiento de cookies, aspectos legales y gestión de datos.",
+          "note": "Trabajo con tu tecnología, no con la mía."
+        },
+        "launch": {
+          "price": "Desde 6.000 €",
+          "name": "Lanzamiento en el mercado español",
+          "body": "Una nueva presencia digital en España, bien planteada desde el principio: bilingüe, conforme a la normativa y accesible, con un CMS que tu equipo español pueda utilizar realmente. Incluye también la parte comercial: gestión del IVA, facturación preparada para Verifactu y Bizum.",
+          "note": "Normalmente entre seis y diez semanas."
+        },
+        "ai": {
+          "price": "Desde 3.000 €",
+          "name": "Implementación de IA",
+          "body": "Genera contenido en español a escala sin necesidad de contratar un equipo de contenidos español. Asistentes de escritura con IA integrados en tu CMS, generación automatizada de documentos y asistentes orientados al cliente.",
+          "note": "Desarrollado para producción, no como una simple demo."
+        },
+        "ongoing": {
+          "price": "Desde 300 €/mes",
+          "name": "Cumplimiento continuo",
+          "body": "La legislación digital española sigue evolucionando. Realizo un nuevo análisis cada trimestre, señalo los cambios relevantes e incluyo pequeñas correcciones.",
+          "note": "Puedes cancelar cada trimestre."
+        }
+      }
+    },
+    "legal": {
+      "title": "Cómo funciona la parte legal",
+      "p1": "Soy ingeniera, no abogada, y no pretendo serlo.",
+      "p2": "Tus textos legales —aviso legal, política de privacidad, política de cookies y cláusulas de consentimiento de los formularios— son elaborados por Asesores & Consultores Privacydat, S.L., una consultoría de Barcelona especializada en RGPD, LOPDGDD y LSSI-CE, que trabaja como parte de mi equipo de entrega. Sus honorarios aparecen como una partida independiente y transparente en el presupuesto.",
+      "p3": "Ellos redactan. Yo implemento. Es precisamente en esa transición donde muchos proyectos de cumplimiento fallan: los textos llegan en un documento, pero nadie se asegura de integrarlos correctamente en la web. Si tu caso requiere la opinión jurídica de un abogado en lugar de la valoración de un especialista en cumplimiento, te lo diré y contaré con un abogado."
+    },
+    "whyMe": {
+      "title": "Por qué yo",
+      "p1": "Soy sueca, llevo más de veinte años viviendo y trabajando en Barcelona y durante gran parte de ese tiempo he trabajado en ambos lados de este puente.",
+      "p2": "Dirigí la Cámara de Comercio Hispano-Sueca de Barcelona entre 2014 y 2017. Mi trabajo consistía en hacer que una organización española funcionara para empresas nórdicas. Antes de eso, trabajé en I+D naval en Rolls-Royce y pasé nueve años en el sector de la aviación. Desde 2018 desarrollo software, más recientemente como senior frontend engineer en proyectos empresariales y ahora de forma independiente, centrada en productos de IA.",
+      "p3": "Eso significa que puedo participar en una reunión con un consejo de administración sueco por la mañana y en una reunión con un proveedor español por la tarde, y sé por qué esas dos conversaciones necesitan plantearse de manera diferente.",
+      "p4": "También significa que he leído la normativa en español y he desarrollado el código que la cumple. Normalmente, esas dos cosas las hacen personas diferentes.",
+      "portraitAlt": "Åsa Eriksson, consultora de cumplimiento digital en España, Barcelona"
+    },
+    "proof": {
+      "title": "Un ejemplo real",
+      "name": "Casa Madre",
+      "role": "Agencia inmobiliaria boutique, Barcelona",
+      "body": "Plataforma bilingüe desarrollada con Next.js y Sanity. CMS en español para que un equipo español no técnico pueda gestionarla. Asistente de escritura con IA para las descripciones de propiedades. Generación automatizada de folletos inmobiliarios en PDF con los requisitos legales bilingües integrados. Todo el proyecto cumple con el RGPD.",
+      "cta": "Ver el caso de estudio de Casa Madre"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": {
+        "existingSite": {
+          "question": "Ya tenemos una web. ¿Necesitamos una nueva?",
+          "answer": "Normalmente, no. La mayoría de los problemas se pueden solucionar en la web que ya tienes, independientemente de la tecnología con la que esté construida. Para eso está el servicio de corrección: prefiero solucionar lo que ya tienes antes que venderte una web nueva que no necesitas."
+        },
+        "small": {
+          "question": "¿Esto se aplica a nuestra empresa? Somos pequeños.",
+          "answer": "Las obligaciones de accesibilidad de la Ley 11/2023 generalmente eximen a las empresas con menos de 10 empleados. El RGPD, la LOPDGDD y las normas españolas sobre cookies no eximen a ninguna empresa por su tamaño. Las pequeñas empresas también necesitan cumplir con la parte legal."
+        },
+        "outsideBarcelona": {
+          "question": "¿Trabajas fuera de Barcelona?",
+          "answer": "Sí. Trabajo en cualquier lugar de España y, en cualquier caso, la mayor parte del trabajo se realiza de forma remota."
+        },
+        "notNordic": {
+          "question": "No somos una empresa nórdica. ¿Puedes ayudarnos igualmente?",
+          "answer": "Sí. El trabajo de cumplimiento es el mismo para cualquier empresa extranjera que entre en España. La especialización nórdica simplemente es donde puedo aportar más valor desde el punto de vista cultural."
+        },
+        "ownAgency": {
+          "question": "Ya tenemos una agencia. ¿Puedes trabajar con ella?",
+          "answer": "A menudo, esa es la mejor opción. Yo audito, especifico los cambios y entrego el trabajo; vuestra agencia los implementa. El informe está redactado para que cualquier desarrollador competente pueda actuar sobre él sin depender de mí."
+        },
+        "languages": {
+          "question": "¿En qué idioma trabajaremos?",
+          "answer": "En sueco, inglés o español, como prefieras, también para todos los documentos y entregables escritos. Soy nativa en sueco y español."
+        }
+      }
+    },
+    "closing": {
+      "title": "Descubre en qué situación estás",
+      "p1": "Envíame tu URL. Revisaré tu web española y te diré con honestidad qué cumple, qué no y cuánto costaría solucionarlo.",
+      "p2": "No necesitas una llamada comercial. Si el informe es todo lo que necesitas, te lo quedas y sigues adelante.",
+      "p3": "Leo personalmente todos los mensajes y respondo en un plazo de un día laborable.",
+      "emailIntro": "O escríbeme directamente:",
+      "email": "info@asaeriksson.com",
+      "cta": "Solicita mi análisis gratuito"
+    }
   }
 }

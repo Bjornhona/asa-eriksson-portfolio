@@ -9,7 +9,7 @@
  * language switcher never lands on a 404 and we never serve English copy under
  * `<html lang="sv">` (which would fail WCAG 3.1.1 Language of Page).
  */
-export const nordicSpainLocales = ["en"] as const;
+export const nordicSpainLocales = ["en", "es", "sv"] as const;
 
 export type NordicSpainLocale = (typeof nordicSpainLocales)[number];
 

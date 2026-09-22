@@ -53,10 +53,13 @@ const NordicSpainWhyMeSection = () => {
           )}
         >
           <BlendImageFilter
-            src="/Me.jpg"
+            // src="/Me.jpg"
+            src="/me-portrait-2026.webp"
             alt={t("portraitAlt")}
             width={400}
             height={400}
+            // className="object-cover object-top"
+            className="object-[25%_25%]"
           />
         </motion.div>
       </motion.div>

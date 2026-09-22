@@ -42,7 +42,7 @@ export async function generateMetadata({
 
   // `path` already starts with "/", so no separator between it and the locale.
   const canonical = `${baseUrl}/${activeLocale}${path}`;
-  const ogImage = `${baseUrl}/me-working2.webp`;
+  const ogImage = `${baseUrl}/me-working-2026.webp`;
 
   // Only locales that actually have copy are advertised, so search engines are
   // not pointed at redirects.
@@ -114,7 +114,7 @@ const NordicSpainPage = async ({
         <NordicSpainServicesSection />
         <NordicSpainLegalSideSection />
         <NordicSpainWhyMeSection />
-        <NordicSpainProofSection />
+        {/* <NordicSpainProofSection /> */}
         <NordicSpainFaqSection />
         <NordicSpainClosingCtaSection />
       </main>
