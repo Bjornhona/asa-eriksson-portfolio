@@ -25,6 +25,12 @@ const getAlternates = (path: string) =>
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
+  const profileImages = [
+    `${baseUrl}/me-working2.webp`,
+    `${baseUrl}/me-portrait-2026.webp`,
+    `${baseUrl}/me-working-2026.webp`,
+  ];
+
   for (const locale of locales) {
     for (const path of staticPaths) {
       entries.push({
@@ -32,6 +38,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: new Date(),
         changeFrequency: path === "" ? "weekly" : "monthly",
         priority: path === "" ? 1 : 0.8,
+        alternates: {
+          languages: getAlternates(path),
+        },
+      });
+
+      entries.push({
+        url: getLocalizedUrl(locale, path),
+      
+        ...(path === "/about"
+          ? { images: profileImages }
+          : {}),
+      
         alternates: {
           languages: getAlternates(path),
         },

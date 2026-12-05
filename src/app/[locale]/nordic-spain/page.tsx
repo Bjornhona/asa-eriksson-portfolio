@@ -8,7 +8,7 @@ import NordicSpainProblemSection from "@/components/sections/NordicSpain/Problem
 import NordicSpainServicesSection from "@/components/sections/NordicSpain/Services";
 import NordicSpainLegalSideSection from "@/components/sections/NordicSpain/LegalSide";
 import NordicSpainWhyMeSection from "@/components/sections/NordicSpain/WhyMe";
-import NordicSpainProofSection from "@/components/sections/NordicSpain/Proof";
+// import NordicSpainProofSection from "@/components/sections/NordicSpain/Proof";
 import NordicSpainFaqSection from "@/components/sections/NordicSpain/Faq";
 import NordicSpainClosingCtaSection from "@/components/sections/NordicSpain/ClosingCta";
 import {

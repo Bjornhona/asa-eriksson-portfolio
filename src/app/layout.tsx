@@ -17,16 +17,37 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Asa Eriksson | Product Developer & Designer | Frontend + UX/UI | React & Next.js | Cursor & Claude Code Assisted Development | Headless CMS",
-  description: "Åsa Eriksson is a Product Engineer specializing in React and Next.js. Building scalable web applications with clean architecture and thoughtful UX. Founder of Tech Beach Mama.",
+  metadataBase: new URL("https://asaeriksson.com"),
+  title: "Asa Eriksson | Digital Product & AI Engineer",
+  description: "Åsa Eriksson is a Swedish AI Product Engineer based in Barcelona, specializing in React and Next.js. Building scalable web applications with clean architecture and thoughtful UX. Founder of Tech Beach Mama.",
   keywords: ["Product Developer", "Product Designer", "Web Developer", "Web Designer", "Web Development", "Web Design", "UX/UI Designer", "UX/UI Design", "UX/UI Development", "React Developer", "React Designer", "React Development", "React Design", "Next.js Developer", "Next.js Designer", "Next.js Development", "Next.js Design", "Cursor", "Claude", "Code Assisted Development", "Headless CMS"],
   authors: [{ name: "Åsa Eriksson", url: "https://asaeriksson.com" }],
   creator: "Åsa Eriksson",
   publisher: "Åsa Eriksson",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Asa Eriksson | Product Developer & Designer | Frontend + UX/UI | React & Next.js | Cursor & Claude Code Assisted Development | Headless CMS",
-    description: "Åsa Eriksson is a Product Engineer specializing in React and Next.js. Building scalable web applications with clean architecture and thoughtful UX. Founder of Tech Beach Mama.",
-    images: [{ url: "https://asaeriksson.com/portfolio-home.webp", width: 1200, height: 630, alt: "Åsa Eriksson Portfolio" }],
+    type: "website",
+    siteName: "Åsa Eriksson",
+    title: "Asa Eriksson | Digital Product & AI Engineer",
+    description: "Åsa Eriksson is a Swedish AI Product Engineer based in Barcelona, specializing in React and Next.js. Building scalable web applications with clean architecture and thoughtful UX. Founder of Tech Beach Mama.",
+    images: [{ url: "https://asaeriksson.com/portfolio-home.webp", width: 1200, height: 630, alt: "Åsa Eriksson Portfolio" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Åsa Eriksson | Product Engineer & Designer",
+    description:
+      "Product Engineering, UX/UI and AI-powered digital products.",
+    images: ["/portfolio-home.webp"],
   },
 };
 
