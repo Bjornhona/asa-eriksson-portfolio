@@ -7,7 +7,14 @@ export interface ButtonProps extends ButtonComponentProps {
   target?: string;
 }
 
-const Button = ({ href = "#", children, ...props }: ButtonProps) => {  
+/**
+ * `href` has no default. It used to default to "#", which silently turned
+ * every Button rendered without a destination into a focusable link that goes
+ * nowhere (WCAG 2.4.4 / 4.1.2). With no href this now renders a real
+ * <button> instead. Purely decorative chips should not use this component at
+ * all — use a <span> with `buttonVariants(...)`.
+ */
+const Button = ({ href, children, ...props }: ButtonProps) => {
   return (
     <ButtonComponent
       {...props}
