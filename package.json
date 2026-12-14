@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --import ./scripts/register-ts-paths.mjs --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^2.1.16",
