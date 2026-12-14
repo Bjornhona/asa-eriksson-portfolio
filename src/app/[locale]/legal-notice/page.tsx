@@ -1,5 +1,29 @@
+import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
+import { createMetadata } from "@/lib/seo/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  const t = await getTranslations({ locale, namespace: "legalNotice" });
+
+  // This namespace has no dedicated meta description, so the page's own
+  // "purpose of the website" clause stands in — already translated, and an
+  // accurate summary of the page.
+  return createMetadata({
+    locale,
+    path: "/legal-notice",
+    title: t("title"),
+    description: t("purposeOfTheWebsiteDescription"),
+  });
+}
 
 const LegalNoticePage = () => {
   const t = useTranslations("legalNotice");

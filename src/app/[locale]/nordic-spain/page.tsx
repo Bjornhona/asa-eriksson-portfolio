@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
+import { createMetadata } from "@/lib/seo/metadata";
 import PageMotion from "@/components/sections/NordicSpain/PageMotion";
 import NordicSpainHeroSection from "@/components/sections/NordicSpain/Hero";
 import NordicSpainProblemSection from "@/components/sections/NordicSpain/Problem";
@@ -17,7 +18,6 @@ import {
   nordicSpainLocales,
 } from "./locales";
 
-const baseUrl = process.env.SITE_URL;
 const path = "/nordic-spain";
 
 export function generateStaticParams() {
@@ -40,51 +40,20 @@ export async function generateMetadata({
     namespace: "nordicSpain.meta",
   });
 
-  // `path` already starts with "/", so no separator between it and the locale.
-  const canonical = `${baseUrl}/${activeLocale}${path}`;
-  const ogImage = `${baseUrl}/me-working-2026.webp`;
-
   // Only locales that actually have copy are advertised, so search engines are
-  // not pointed at redirects.
-  const languages = Object.fromEntries(
-    nordicSpainLocales.map((loc) => [loc, `${baseUrl}/${loc}${path}`]),
-  );
-
-  return {
+  // not pointed at redirects. `authors`/`creator`/`publisher` are inherited
+  // from the root layout.
+  return createMetadata({
+    locale: activeLocale,
+    path,
     title: t("title"),
     description: t("description"),
-    keywords: [
-      "Spanish digital compliance",
-      "Ley 11/2023",
-      "European Accessibility Act",
-      "WCAG 2.2 AA",
-      "LSSI-CE",
-      "LOPDGDD",
-      "RGPD",
-      "Nordic companies Spain",
-      "Spanish market launch",
-      "web accessibility Spain",
-    ],
-    authors: [{ name: "Åsa Eriksson", url: baseUrl }],
-    creator: "Åsa Eriksson",
-    publisher: "Åsa Eriksson",
-    alternates: { canonical, languages },
-    openGraph: {
-      type: "website",
-      locale: activeLocale,
-      url: canonical,
-      title: t("title"),
-      description: t("description"),
-      siteName: "Asa Eriksson",
-      images: [{ url: ogImage, alt: t("ogAlt"), width: 1200, height: 630 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
-      images: [ogImage],
-    },
-  };
+    image: "/me-working-2026.webp",
+    imageAlt: t("ogAlt"),
+    imageWidth: 1200,
+    imageHeight: 630,
+    availableLocales: nordicSpainLocales,
+  });
 }
 
 const NordicSpainPage = async ({
@@ -104,11 +73,8 @@ const NordicSpainPage = async ({
 
   return (
     <PageMotion>
-      {/* The locale layout has no <main>, so this page provides its own. */}
-      <main
-        id="main-content"
-        className="relative container max-w-full pb-16 pt-[64px]"
-      >
+      {/* The <main> landmark lives in the locale layout. */}
+      <div className="relative container max-w-full pb-16 pt-[64px]">
         <NordicSpainHeroSection />
         <NordicSpainProblemSection />
         <NordicSpainServicesSection />
@@ -117,7 +83,7 @@ const NordicSpainPage = async ({
         {/* <NordicSpainProofSection /> */}
         <NordicSpainFaqSection />
         <NordicSpainClosingCtaSection />
-      </main>
+      </div>
     </PageMotion>
   );
 };

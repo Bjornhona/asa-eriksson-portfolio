@@ -12,7 +12,12 @@
     "subtitle": "Ingeniera de profesión. Diseñadora por instinto.",
     "description": "Desarrollo aplicaciones web escalables con <strong>React, Next.js y APIs de IA</strong> — con una arquitectura limpia, una <strong>experiencia de usuario</strong> cuidada y una <strong>justificación de negocio</strong> detrás de cada decisión.",
     "director": "Ex <strong>directora de la Cámara de Comercio Hispano-Sueca en Barcelona</strong>.",
-    "techbeachmama": "Fundadora de <a>Tech Beach Mama</a> - Una plataforma para ayudar a las mujeres lanzar sus carreras en tecnología."
+    "techbeachmama": "Fundadora de <a>Tech Beach Mama</a> - Una plataforma para ayudar a las mujeres lanzar sus carreras en tecnología.",
+    "meta": {
+      "title": "Ingeniera de Producto Digital e IA",
+      "description": "Åsa Eriksson es una ingeniera sueca de producto digital e IA en Barcelona, especializada en aplicaciones web escalables con React, Next.js e inteligencia artificial.",
+      "ogAlt": "Åsa Eriksson – Ingeniera de producto digital e IA"
+    }
   },
   "footer": {
     "privacyPolicy": "Política de Privacidad",
@@ -141,6 +146,11 @@
     "jurisdiction": "Cualquier disputa derivada del uso de este sitio web se someterá a la jurisdicción de los tribunales competentes en España."
   },
   "about": {
+    "meta": {
+      "title": "Sobre mí – Ingeniera de Producto Digital e IA",
+      "description": "Conoce a Åsa Eriksson, ingeniera y diseñadora sueca en Barcelona, especializada en software, productos digitales, React, Next.js e inteligencia artificial.",
+      "ogAlt": "Retrato profesional de Åsa Eriksson"
+    },
     "hero": {
       "title": "Sobre mí",
       "subtitle": "Soy <strong>Desarrolladora Frontend y Diseñadora de Producto</strong> y creo aplicaciones web modernas con un fuerte enfoque en la usabilidad, el rendimiento y una arquitectura limpia.",
@@ -234,6 +244,11 @@
     }
   },
   "services": {
+    "meta": {
+      "title": "Desarrollo de Software, IA y Diseño UX/UI",
+      "description": "Servicios profesionales de desarrollo de software, integración de IA, React, Next.js y diseño UX/UI para empresas y startups en Barcelona e internacionalmente.",
+      "ogAlt": "Servicios de ingeniería de producto digital y diseño de Åsa Eriksson"
+    },
     "hero": {
       "title": "Mis servicios",
       "subtitle": "<strong>Desarrollo Frontend y Diseño UI</strong>. Ayudo a las empresas a crear experiencias web rápidas, escalables y con un diseño atractivo.",
@@ -338,6 +353,11 @@
     }
   },
   "portfolio": {
+    "meta": {
+      "title": "Portfolio – Productos Digitales y Desarrollo de Software",
+      "description": "Descubre el portfolio de Åsa Eriksson con aplicaciones web, productos digitales, desarrollo frontend y proyectos de diseño UX/UI.",
+      "ogAlt": "Portfolio de productos digitales de Åsa Eriksson"
+    },
     "hero": {
       "title": "Proyectos seleccionados",
       "subtitle": "Una selección de proyectos donde he combinado desarrollo frontend, diseño UI y pensamiento de producto para crear experiencias web modernas y de alto rendimiento.",
@@ -1094,8 +1114,9 @@
       "imageAlt": "Åsa Eriksson, desarrolladora frontend afincada en Barcelona"
     },
     "meta": {
-      "title": "Contacto | Asa Eriksson",
-      "description": "Ponte en contacto sobre desarrollo frontend, diseño de producto o cumplimiento digital en España. Leo todos los mensajes personalmente y respondo yo misma."
+      "title": "Contacto – Construyamos algo juntos",
+      "description": "Contacta con Åsa Eriksson para colaborar en desarrollo de software, integración de IA, ingeniería de producto digital y diseño UX/UI.",
+      "ogAlt": "Contacta con Åsa Eriksson"
     },
     "form": {
       "heading": "Envíame un mensaje",
@@ -1138,7 +1159,7 @@
   },
   "nordicSpain": {
     "meta": {
-      "title": "Cumplimiento digital en España para empresas nórdicas | Åsa Eriksson",
+      "title": "Cumplimiento digital en España para empresas nórdicas",
       "description": "La legislación digital española cambió en junio de 2025. Ayudo a empresas nórdicas que operan en España a cumplir con lo que realmente exige la normativa española: accesibilidad (Ley 11/2023, WCAG 2.2 AA), LSSI-CE, LOPDGDD y consentimiento de cookies, con una web que se percibe como local, no como una traducción.",
       "ogAlt": "Åsa Eriksson — cumplimiento digital en España para empresas nórdicas"
     },

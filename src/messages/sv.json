@@ -12,7 +12,12 @@
     "subtitle": "Ingenjör till yrket. Designer i själen.",
     "description": "Jag utvecklar skalbara webbapplikationer med <strong>React, Next.js och AI-API:er</strong> — med genomtänkt arkitektur, omsorgsfull <strong>användarupplevelse</strong> och ett <strong>affärsvärde</strong> bakom varje beslut.",
     "director": "Tidigare <strong>direktör för Svensk-Spanska Handelskammaren i Barcelona</strong>.",
-    "techbeachmama": "Grundare av <a>Tech Beach Mama</a> - En plattform som hjälper kvinnor att ta steget in i techbranschen."
+    "techbeachmama": "Grundare av <a>Tech Beach Mama</a> - En plattform som hjälper kvinnor att ta steget in i techbranschen.",
+    "meta": {
+      "title": "Digital produkt- och AI-ingenjör",
+      "description": "Åsa Eriksson är en svensk digital produkt- och AI-ingenjör i Barcelona som utvecklar skalbara webbapplikationer med React, Next.js och AI.",
+      "ogAlt": "Åsa Eriksson – digital produkt- och AI-ingenjör"
+    }
   },
   "footer": {
     "privacyPolicy": "Integritetspolicy",
@@ -141,6 +146,11 @@
     "jurisdiction": "Eventuella tvister som uppstår genom användningen av denna webbplats ska vara föremål för behöriga domstolar i Spanien."
   },
   "about": {
+    "meta": {
+      "title": "Om mig – Digital produkt- och AI-ingenjör",
+      "description": "Lär känna Åsa Eriksson, svensk ingenjör och designer i Barcelona med expertis inom mjukvaruutveckling, digitala produkter, React, Next.js och AI.",
+      "ogAlt": "Professionellt porträtt av Åsa Eriksson"
+    },
     "hero": {
       "title": "Om mig",
       "subtitle": "Jag är en <strong>Frontendutvecklare och produktdesigner</strong> som bygger moderna webbapplikationer med starkt fokus på användbarhet, prestanda och ren arkitektur.",
@@ -234,6 +244,11 @@
     }
   },
   "services": {
+    "meta": {
+      "title": "Mjukvaruutveckling, AI och UX/UI-design",
+      "description": "Professionell mjukvaruutveckling, AI-integration, React, Next.js och UX/UI-design för företag och startups i Barcelona och internationellt.",
+      "ogAlt": "Digital produktutveckling och design av Åsa Eriksson"
+    },
     "hero": {
       "title": "Mina tjänster",
       "subtitle": "<strong>Frontendutveckling & UI-design</strong>. Jag hjälper företag att skapa snabba, skalbara och visuellt genomtänkta webbupplevelser.",
@@ -338,6 +353,11 @@
     }
   },
   "portfolio": {
+    "meta": {
+      "title": "Portfolio – Digitala produkter och mjukvaruutveckling",
+      "description": "Upptäck Åsa Erikssons portfolio med webbapplikationer, digitala produkter, frontendutveckling och UX/UI-design.",
+      "ogAlt": "Åsa Erikssons portfolio med digitala produkter"
+    },
     "hero": {
       "title": "Utvalda projekt",
       "subtitle": "Ett urval av projekt där jag kombinerat frontendutveckling, UI-design och produkttänk för att skapa moderna och högpresterande webbupplevelser.",
@@ -1094,8 +1114,9 @@
       "imageAlt": "Åsa Eriksson, frontendutvecklare i Barcelona"
     },
     "meta": {
-      "title": "Kontakt | Asa Eriksson",
-      "description": "Hör av dig om frontendutveckling, produktdesign eller spansk digital regelefterlevnad. Jag läser varje meddelande själv och svarar personligen."
+      "title": "Kontakt – Låt oss skapa något tillsammans",
+      "description": "Kontakta Åsa Eriksson för samarbeten inom mjukvaruutveckling, AI-integration, digital produktutveckling och UX/UI-design.",
+      "ogAlt": "Kontakta Åsa Eriksson"
     },
     "form": {
       "heading": "Skicka ett meddelande",
@@ -1138,7 +1159,7 @@
   },
   "nordicSpain": {
     "meta": {
-      "title": "Spansk digital compliance för nordiska företag | Åsa Eriksson",
+      "title": "Spansk digital compliance för nordiska företag",
       "description": "Den spanska digitala lagstiftningen ändrades i juni 2025. Jag hjälper nordiska företag som verkar i Spanien att uppfylla de krav som faktiskt gäller i Spanien – tillgänglighet (Ley 11/2023, WCAG 2.2 AA), LSSI-CE, LOPDGDD och samtycke till cookies – med en webbplats som känns lokal, inte översatt.",
       "ogAlt": "Åsa Eriksson – spansk digital compliance för nordiska företag"
     },

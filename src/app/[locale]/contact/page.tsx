@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { locales, type Locale } from "@/i18n/config";
+import { type Locale } from "@/i18n/config";
+import { createMetadata } from "@/lib/seo/metadata";
 import ContactContent from "@/components/sections/Contact/ContactContent";
-
-const baseUrl = process.env.SITE_URL;
-const path = "/contact";
 
 export async function generateMetadata({
   params,
@@ -15,24 +13,13 @@ export async function generateMetadata({
 
   const t = await getTranslations({ locale, namespace: "contact.meta" });
 
-  const canonical = `${baseUrl}/${locale}${path}`;
-  const languages = Object.fromEntries(
-    locales.map((loc) => [loc, `${baseUrl}/${loc}${path}`]),
-  );
-
-  return {
+  return createMetadata({
+    locale,
+    path: "/contact",
     title: t("title"),
     description: t("description"),
-    alternates: { canonical, languages },
-    openGraph: {
-      type: "website",
-      locale,
-      url: canonical,
-      title: t("title"),
-      description: t("description"),
-      siteName: "Asa Eriksson",
-    },
-  };
+    imageAlt: t("ogAlt"),
+  });
 }
 
 const ContactPage = async ({
@@ -44,10 +31,11 @@ const ContactPage = async ({
   setRequestLocale(locale);
 
   return (
-    // The locale layout has no <main>, so this page provides its own.
-    <main id="main-content" className="relative min-h-screen">
+    // The <main> landmark now lives in the locale layout, so this is a plain
+    // wrapper that keeps the page's own layout classes.
+    <div className="relative min-h-screen">
       <ContactContent />
-    </main>
+    </div>
   );
 };
 

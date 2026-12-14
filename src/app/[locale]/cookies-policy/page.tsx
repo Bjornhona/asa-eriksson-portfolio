@@ -1,4 +1,25 @@
+import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
+import { createMetadata } from "@/lib/seo/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  const t = await getTranslations({ locale, namespace: "cookiesPolicy" });
+
+  return createMetadata({
+    locale,
+    path: "/cookies-policy",
+    title: t("title"),
+    description: t("description"),
+  });
+}
 
 const CookiesPolicyPage = () => {
   const t = useTranslations("cookiesPolicy");

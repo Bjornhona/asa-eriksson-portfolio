@@ -8,12 +8,11 @@ import { PortfolioItem } from "../portfolioProjects";
 import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import { locales, type Locale } from "@/i18n/config";
+import { createMetadata } from "@/lib/seo/metadata";
 import ProjectDataSection from "@/components/sections/Portfolio/ProjectData";
 import PortfolioTimeline from "@/components/sections/Portfolio/Timeline";
 import CtaSection from "@/components/sections/CtaSection";
 import BackButton from "@/components/BackButton/BackButton";
-
-const baseUrl = "https://asaeriksson.com";
 
 export async function generateStaticParams() {
   return portfolioItems.flatMap((project) =>
@@ -36,46 +35,21 @@ export async function generateMetadata({
   });
 
   const projectTitle = t(`${project.text}.title`);
-  const description = t(`${project.text}.description`);
-  const alt = t(`${project.text}.alt`);
 
-  const path = `/portfolio/${slug}`;
-  const canonical = `${baseUrl}/${locale}${path}`;
-  const ogImage = `${baseUrl}${project.images.hero}`;
-
-  const languages = Object.fromEntries(
-    locales.map((loc) => [loc, `${baseUrl}/${loc}${path}`]),
-  );
-
-  const fullTitle = `${projectTitle} | Portfolio | Asa Eriksson`;
-
-  return {
-    title: fullTitle,
-    description,
-    keywords: [projectTitle, ...project.tags, "Asa Eriksson", "Portfolio"],
-    authors: [{ name: "Asa Eriksson", url: baseUrl }],
-    creator: "Asa Eriksson",
-    publisher: "Asa Eriksson",
-    alternates: {
-      canonical,
-      languages,
-    },
-    openGraph: {
-      type: "article",
-      locale,
-      url: canonical,
-      title: fullTitle,
-      description,
-      siteName: "Asa Eriksson",
-      images: [{ url: ogImage, alt, width: 1200, height: 630 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: fullTitle,
-      description,
-      images: [ogImage],
-    },
-  };
+  // `createMetadata` appends the site name, so the title only carries the
+  // project and its section. `authors`/`creator`/`publisher` are inherited
+  // from the root layout.
+  return createMetadata({
+    locale,
+    path: `/portfolio/${slug}`,
+    title: `${projectTitle} | Portfolio`,
+    description: t(`${project.text}.description`),
+    image: project.images.hero,
+    imageAlt: t(`${project.text}.alt`),
+    imageWidth: 1200,
+    imageHeight: 630,
+    type: "article",
+  });
 }
 
 const PortfolioDetailPage = async ({
