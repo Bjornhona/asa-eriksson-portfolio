@@ -3,6 +3,11 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { createMetadata } from "@/lib/seo/metadata";
+import {
+  legalBody,
+  legalHeading,
+  legalTitle,
+} from "@/components/sections/Legal/legalTypography";
 
 export async function generateMetadata({
   params,
@@ -28,31 +33,31 @@ const PrivacyPolicyPage = () => {
     <div className="min-h-screen pb-12">
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24">
         <header className="mb-12 space-y-6">
-          <h2>
+          <h1 className={legalTitle}>
             {t("title")}
-          </h2>
+          </h1>
           <p>
             {t("lastUpdated")}
           </p>
-          <h6>
+          <p className={legalBody}>
             {t("description")}
-          </h6>
+          </p>
         </header>
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             1. {t("websiteOwner")}
-          </h3>
+          </h2>
 
-          <h6>
+          <p className={legalBody}>
             {t("operatedBy")}
-          </h6>
+          </p>
 
-          <h6><strong>Åsa Eriksson</strong></h6>
-          <h6>
+          <p className={legalBody}><strong>Åsa Eriksson</strong></p>
+          <p className={legalBody}>
             {t("developer")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("website")}:{" "}
             <a
               href="https://asaeriksson.com"
@@ -62,82 +67,82 @@ const PrivacyPolicyPage = () => {
             >
               https://asaeriksson.com
             </a>
-          </h6>
+          </p>
 
-          <h6>
+          <p className={legalBody}>
             {t("questions")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             2. {t("informationCollected")}
-          </h3>
+          </h2>
 
-          <h6>
+          <p className={legalBody}>
             {t("collected")}
-          </h6>
+          </p>
 
-          <h3>
+          <h3 className={legalHeading}>
             2.1 {t("contactForm")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t("contactFormDescription")}
-          </h6>
+          </p>
 
           <ul className="list-inside list-disc space-y-2 pl-2">
-            <h6><li>{t("name")}</li></h6>
-            <h6><li>{t("email")}</li></h6>
-            <h6><li>{t("message")}</li></h6>
+            <li>{t("name")}</li>
+            <li>{t("email")}</li>
+            <li>{t("message")}</li>
           </ul>
 
-          <h6>
+          <p className={legalBody}>
             {t.rich("used", {
               strong: (chunks) => <strong>{chunks}</strong>,
             })}
-          </h6>
+          </p>
 
-          <h6>
+          <p className={legalBody}>
             {t.rich("notUsed", {
               strong: (chunks) => <strong>{chunks}</strong>,
             })}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h3 className={legalHeading}>
             2.2 {t("analyticsData")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t.rich("analyticsDataDescription", {
               strong: (chunks) => <strong>{chunks}</strong>,
             })}
-          </h6>
+          </p>
 
-          <h6>
+          <p className={legalBody}>
             {t("analyticsDataCollected")}
-          </h6>
+          </p>
 
           <ul className="list-inside list-disc space-y-2 pl-2 text-base leading-7 text-foreground/90">
-            <h6><li>{t("pagesVisited")}</li></h6>
-            <h6><li>{t("timeSpent")}</li></h6>
-            <h6><li>{t("deviceType")}</li></h6>
-            <h6><li>{t("browserType")}</li></h6>
-            <h6><li>{t("approximateGeographicLocation")}</li></h6>
-            <h6><li>{t("referringWebsites")}</li></h6>
+            <li>{t("pagesVisited")}</li>
+            <li>{t("timeSpent")}</li>
+            <li>{t("deviceType")}</li>
+            <li>{t("browserType")}</li>
+            <li>{t("approximateGeographicLocation")}</li>
+            <li>{t("referringWebsites")}</li>
           </ul>
 
-          <h6>
+          <p className={legalBody}>
             {t("googleStore")}
-          </h6>
+          </p>
 
-          <h6>
+          <p className={legalBody}>
             {t("googlePrivacyPolicy")}:{" "}
             <a
               href="https://policies.google.com/privacy"
@@ -147,151 +152,151 @@ const PrivacyPolicyPage = () => {
             >
               https://policies.google.com/privacy
             </a>
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h3 className={legalHeading}>
             2.3 {t("cookies")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t.rich("cookiesDescription", {
               strong: (chunks) => <strong>{chunks}</strong>,
             })}
-          </h6>
+          </p>
 
-          <h6>
+          <p className={legalBody}>
             {t("cookiesStored")}
-          </h6>
+          </p>
 
-          <h6>
+          <p className={legalBody}>
             {t("cookiesDisabled")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h3 className={legalHeading}>
             2.4 {t("purposeOfDataProcessing")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t("purposeOfDataProcessingDescription")}
-          </h6>
+          </p>
 
           <ul className="list-inside list-disc space-y-2 pl-2 text-base leading-7 text-foreground/90">
-            <h6><li>{t("respondingToContactInquiries")}</li></h6>
-            <h6><li>{t("understandingWebsiteTraffic")}</li></h6>
-            <h6><li>{t("improvingTheWebsite")}</li></h6>
+            <li>{t("respondingToContactInquiries")}</li>
+            <li>{t("understandingWebsiteTraffic")}</li>
+            <li>{t("improvingTheWebsite")}</li>
           </ul>
 
-          <h6>
+          <p className={legalBody}>
             {t("noPersonalData")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h3 className={legalHeading}>
             2.5 {t("dataRetention")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t("messagesStored")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("analyticsRetention")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h3 className={legalHeading}>
             2.6 {t("yourRights")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t("europeanUnion")}
-          </h6>
+          </p>
 
           <ul className="list-inside list-disc space-y-2 pl-2 text-base leading-7 text-foreground/90">
-            <h6><li>{t("requestAccess")}</li></h6>
-            <h6><li>{t("requestCorrection")}</li></h6>
-            <h6><li>{t("requestDeletion")}</li></h6>
-            <h6><li>{t("objectToProcessing")}</li></h6>
+            <li>{t("requestAccess")}</li>
+            <li>{t("requestCorrection")}</li>
+            <li>{t("requestDeletion")}</li>
+            <li>{t("objectToProcessing")}</li>
           </ul>
 
-          <h6>
+          <p className={legalBody}>
             {t("ifYouWishToExerciseAnyOfTheseRights")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h3 className={legalHeading}>
             2.7 {t("thirdPartyServices")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t("thirdPartyServicesDescription")}
-          </h6>
+          </p>
 
           <p className="font-semibold text-foreground">
             {t("googleAnalytics")}
           </p>
-          <h6>
+          <p className={legalBody}>
             {t("googleAnalyticsDescription")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h3 className={legalHeading}>
             2.8 {t("dataSecurity")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t("dataSecurityDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("noMethodOfTransmission")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h3 className={legalHeading}>
             2.9 {t("changesToThisPolicy")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t("changesToThisPolicyDescription")}
-          </h6>
+          </p>
 
-          <h6>
+          <p className={legalBody}>
             {t("anyUpdatesRevisionDate")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h3 className={legalHeading}>
             2.10 {t("contact")}
           </h3>
 
-          <h6>
+          <p className={legalBody}>
             {t("contactDescription")} <a href="mailto:info@asaeriksson.com">info@asaeriksson.com</a>.
-          </h6>
+          </p>
           <p className="font-semibold text-foreground">Åsa Eriksson</p>
         </section>
       </article>

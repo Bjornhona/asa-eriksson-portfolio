@@ -76,6 +76,23 @@ a:hover {
   color: hsl(var(--color-link-hover));
 }
 
+/*
+ * Baseline keyboard focus indicator (WCAG 2.4.7 Focus Visible).
+ *
+ * Anything focusable gets a visible, theme-aware outline by default, so a
+ * component can never ship with no indicator at all. Components that want a
+ * different treatment override it with their own `focus-visible:` utilities —
+ * which win on specificity — but they cannot silently remove it.
+ *
+ * --color-focus-ring is defined per theme (themes.css): 10.19:1 on the light
+ * background, 14.95:1 on the dark one, both well over the 3:1 that SC 1.4.11
+ * requires for a focus indicator.
+ */
+:focus-visible {
+  outline: 2px solid hsl(var(--color-focus-ring));
+  outline-offset: 2px;
+}
+
 @media (min-width: 480px) {
   h1 {
     font-size: var(--font-size-3xl);

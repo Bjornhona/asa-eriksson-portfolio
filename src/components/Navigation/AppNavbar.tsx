@@ -50,7 +50,7 @@ const AppNavbar = () => {
     <Navbar
       logoSrc="/logo-dark.svg"
       logoDarkModeSrc="/logo-light.svg"
-      logoAlt="Åsa Eriksson logo"
+      logoLabel={t("common.homeLink")}
       logoLink={locale ? `/${locale}` : "/"}
       navMenu={{
         ...navMenu,
@@ -63,7 +63,8 @@ const AppNavbar = () => {
         <Logo
           logoSrc={"/logo-dark.svg"}
           logoDarkModeSrc={"/logo-light.svg"}
-          logoAlt={"Åsa Eriksson logo"}
+          logoLabel={t("common.homeLink")}
+          logoLink={`/${locale}`}
         />
         <motion.h5 className="mt-2" variants={fadeInUp}>
           Åsa Eriksson

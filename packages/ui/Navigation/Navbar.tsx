@@ -6,7 +6,8 @@ export interface NavbarProps {
   children?: React.ReactNode;
   logoSrc: string;
   logoDarkModeSrc: string;
-  logoAlt: string;
+  /** Accessible name for the logo link — see LogoProps.logoLabel. */
+  logoLabel?: string;
   logoLink?: string;
   navMenu: NavMenuProps;
 }
@@ -15,7 +16,7 @@ const Navbar = ({
   children,
   logoSrc,
   logoDarkModeSrc,
-  logoAlt,
+  logoLabel,
   logoLink,
   navMenu,
 }: NavbarProps) => {
@@ -28,7 +29,7 @@ const Navbar = ({
       <Logo
         logoSrc={logoSrc}
         logoDarkModeSrc={logoDarkModeSrc}
-        logoAlt={logoAlt}
+        logoLabel={logoLabel}
         logoLink={logoLink}
       />
       <NavbarMenu {...navMenu}>

@@ -88,6 +88,11 @@ const config: Config = {
         warning: "hsl(var(--color-warning) / <alpha-value>)",
         info: "hsl(var(--color-info) / <alpha-value>)",
         danger: "hsl(var(--color-danger) / <alpha-value>)",
+        // Theme-aware keyboard focus colour. `ring` is aliased to the same
+        // token so the pre-existing `ring-ring` utilities finally resolve to a
+        // real colour instead of compiling to nothing.
+        focusRing: "hsl(var(--color-focus-ring) / <alpha-value>)",
+        ring: "hsl(var(--color-focus-ring) / <alpha-value>)",
         glowChar: "hsl(var(--glow-char) / <alpha-value>)",
         glowCharAdjacent: "hsl(var(--glow-char-adjacent) / <alpha-value>)",
         glowInner: "hsl(var(--glow-inner) / <alpha-value>)",

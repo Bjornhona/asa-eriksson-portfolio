@@ -1,6 +1,6 @@
 "use client";
 import { container, fadeInUp } from "@/lib/animations";
-import { Button } from "@/ui";
+import { buttonVariants } from "@/ui/components/button";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
@@ -55,11 +55,18 @@ const AboutApproachSection = () => {
         <motion.h5 variants={fadeInUp}>
           <strong>{t("myCoreStackIncludes")}:</strong>
         </motion.h5>
+        {/* Labels, not controls. These were <Button>s, which rendered as
+            <a href="#"> — seven focusable links to nowhere, announced as
+            links by screen readers. A <span> keeps the identical styling via
+            buttonVariants and removes the focus stop. */}
         <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
           {coreStack.map((item) => (
-            <Button variant="tag" size="sm" key={item}>
+            <span
+              key={item}
+              className={buttonVariants({ variant: "tag", size: "sm" })}
+            >
               {item}
-            </Button>
+            </span>
           ))}
         </motion.div>
 

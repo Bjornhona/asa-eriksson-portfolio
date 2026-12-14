@@ -1,6 +1,8 @@
 {
   "common": {
     "home": "Home",
+    "homeLink": "Åsa Eriksson – Home",
+    "skipToContent": "Skip to main content",
     "about": "About",
     "contact": "Contact",
     "services": "Services",

@@ -11,6 +11,14 @@
   transition: all 0.3s ease;
 }
 
+/* Keep the colour/weight change (the hover affordance) but drop the animated
+   transition for users who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .title span {
+    transition: none;
+  }
+}
+
 .hoverAdjacent {
   color: hsl(var(--glow-char-adjacent));
   font-weight: 400;

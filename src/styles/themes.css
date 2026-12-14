@@ -112,6 +112,12 @@
   --glow-char-adjacent: var(--color-pink-400);
   --glow-inner: var(--color-pink-400);
   --glow-outer: var(--color-pink-500);
+
+  /* Keyboard focus indicator (WCAG 2.4.7 Focus Visible, 1.4.11 Non-text
+     Contrast). Deliberately theme-specific: the dark theme's mint focus
+     colour measures 1.02:1 against this light background — invisible. This
+     dark teal measures 10.19:1 against hsl(178 59% 90%). */
+  --color-focus-ring: 179 63% 15%;
 }
 
 .dark {
@@ -154,4 +160,7 @@
   --glow-char-adjacent: var(--color-aqua-500);
   --glow-inner: var(--color-orange-400);
   --glow-outer: var(--color-orange-500);
+
+  /* Keyboard focus indicator. Measures 14.95:1 against hsl(216 65% 11%). */
+  --color-focus-ring: var(--color-aqua-400);
 }

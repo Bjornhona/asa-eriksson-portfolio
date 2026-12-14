@@ -3,6 +3,11 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { createMetadata } from "@/lib/seo/metadata";
+import {
+  legalBody,
+  legalHeading,
+  legalTitle,
+} from "@/components/sections/Legal/legalTypography";
 
 export async function generateMetadata({
   params,
@@ -28,65 +33,65 @@ const CookiesPolicyPage = () => {
     <div className="min-h-screen pb-12">
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24">
         <header className="mb-12 space-y-6">
-          <h2>
+          <h1 className={legalTitle}>
             {t("title")}
-          </h2>
+          </h1>
           <p>
             {t("lastUpdated")}
           </p>
-          <h6>
+          <p className={legalBody}>
             {t("description")}
-          </h6>
+          </p>
         </header>
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             1. {t("whatAreCookies")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("whatAreCookiesDescription")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             2. {t("howThisWebsiteUsesCookies")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("howThisWebsiteUsesCookiesDescription")}
-          </h6>
+          </p>
 
           <h3 className="text-lg font-semibold text-foreground sm:text-xl">
             {t("analyticsCookies")}
           </h3>
-          <h6>
+          <p className={legalBody}>
             {t("analyticsCookiesDescription")}
-          </h6>
+          </p>
 
           <ul className="list-inside list-disc space-y-2 pl-2 text-base leading-7 text-foreground/90">
-            <h6><li>{t("pagesVisited")}</li></h6>
-            <h6><li>{t("timeSpent")}</li></h6>
-            <h6><li>{t("deviceType")}</li></h6>
-            <h6><li>{t("approximateGeographicLocation")}</li></h6>
+            <li>{t("pagesVisited")}</li>
+            <li>{t("timeSpent")}</li>
+            <li>{t("deviceType")}</li>
+            <li>{t("approximateGeographicLocation")}</li>
           </ul>
 
-          <h6>
+          <p className={legalBody}>
             {t("dataCollected")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             3. {t("thirdPartyCookies")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("thirdPartyCookiesDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("thirdPartyCookiesLearnMore")}:{" "}
             <a
               href="https://policies.google.com/privacy"
@@ -96,43 +101,43 @@ const CookiesPolicyPage = () => {
             >
               https://policies.google.com/privacy
             </a>
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             4. {t("managingCookies")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("managingCookiesDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("disablingCookiesMayAffect")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             5. {t("changesToThisCookiesPolicy")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("changesToThisCookiesPolicyDescription")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             6. {t("contact")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("contactDescription")}
-          </h6>
+          </p>
         </section>
       </article>
     </div>

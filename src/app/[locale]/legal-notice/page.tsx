@@ -4,6 +4,11 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { createMetadata } from "@/lib/seo/metadata";
+import {
+  legalBody,
+  legalHeading,
+  legalTitle,
+} from "@/components/sections/Legal/legalTypography";
 
 export async function generateMetadata({
   params,
@@ -32,22 +37,22 @@ const LegalNoticePage = () => {
     <div className="min-h-screen pb-12">
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24">
         <header className="mb-12 space-y-6">
-          <h2>
+          <h1 className={legalTitle}>
             {t("title")}
-          </h2>
+          </h1>
           <p>
             {t("lastUpdated")}
           </p>
         </header>
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             1. {t("websiteOwner")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("operatedByDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             <strong>{t("name")}:</strong> Åsa Eriksson
             <br />
             <strong>{t("website")}:</strong>{" "}
@@ -61,106 +66,106 @@ const LegalNoticePage = () => {
             <a href="mailto:info@asaeriksson.com">
               info@asaeriksson.com
             </a>
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             2. {t("purposeOfTheWebsite")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("purposeOfTheWebsiteDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("websiteMayAlsoProvideInformation")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             3. {t("termsOfUse")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("termsOfUseDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("userAgreesNotToUseWebsite")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             4. {t("intellectualProperty")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("intellectualPropertyDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("unauthorizedReproduction")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             5. {t("externalLinks")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("externalLinksDescription")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             6. {t("limitationOfLiability")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("limitationOfLiabilityDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("websiteOwnerShallNotBeHeldLiable")}
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             7. {t("dataProtection")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("dataProtectionDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("moreInformation")}{" "}
             <Link href="/privacy-policy">
               {t("privacyPolicy")}
             </Link>
             .
-          </h6>
+          </p>
         </section>
 
         <hr className="my-12 border-gray-700" />
 
         <section className="space-y-6">
-          <h3>
+          <h2 className={legalHeading}>
             8. {t("applicableLaw")}
-          </h3>
-          <h6>
+          </h2>
+          <p className={legalBody}>
             {t("applicableLawDescription")}
-          </h6>
-          <h6>
+          </p>
+          <p className={legalBody}>
             {t("jurisdiction")}
-          </h6>
+          </p>
         </section>
       </article>
     </div>
