@@ -12,6 +12,24 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+
+    // Generated build output anywhere in the tree, not just at the root.
+    // `.next/**` is anchored to this config's directory, so a build inside a
+    // nested working copy (e.g. .claude/worktrees/<name>/.next) was being
+    // linted: ~3,900 warnings and ~370 errors from compiled bundles that
+    // drowned out real findings in src/ and packages/.
+    "**/.next/**",
+    "**/out/**",
+
+    // Tooling and local scratch directories. These hold generated or
+    // third-party files, never first-party source.
+    ".claude/**",
+    ".cursor/**",
+    ".vercel/**",
+    "coverage/**",
+
+    // NOTE: src/** and packages/** are deliberately never ignored — the point
+    // is to stop linting build artefacts, not to hide source-code problems.
   ]),
 ]);
 
