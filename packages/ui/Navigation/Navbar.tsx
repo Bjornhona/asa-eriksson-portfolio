@@ -97,7 +97,7 @@ const Navbar = ({
             <motion.span
               // Matches the typography of the old <h5>: 16px, 18px from md,
               // weight 400, inherited foreground colour.
-              className="font-prompt text-base md:text-lg font-normal leading-none truncate"
+              className="font-prompt text-base md:text-lg font-normal leading-none truncate pt-2"
               initial={false}
               animate={{ opacity: showSiteName ? 1 : 0 }}
               transition={{ duration: shouldReduceMotion ? 0.15 : 0.35 }}
