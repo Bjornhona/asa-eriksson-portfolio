@@ -14,6 +14,14 @@ export interface LogoProps {
   logoLabel?: string;
   /** @deprecated Superseded by `logoLabel`; kept so existing callers compile. */
   logoAlt?: string;
+  /**
+   * Rendered inside the link, after the mark — e.g. the site name as a
+   * wordmark. Keeping it inside means one link rather than two adjacent ones
+   * pointing at the same place. Whatever text it contains must also appear in
+   * `logoLabel`, so the accessible name still contains the visible label
+   * (WCAG 2.5.3 Label in Name).
+   */
+  children?: React.ReactNode;
 }
 
 /** `logoLink` defaults to the site root rather than "#", so a call site that
@@ -25,11 +33,16 @@ const Logo = ({
   logoDarkModeSrc,
   logoLabel,
   logoAlt,
+  children,
 }: LogoProps) => {
   const accessibleName = logoLabel ?? logoAlt ?? "Home";
 
   return (
-    <Link href={logoLink} className="flex ml-[-10px]" aria-label={accessibleName}>
+    <Link
+      href={logoLink}
+      className="flex items-center gap-2 ml-[-10px] min-w-0"
+      aria-label={accessibleName}
+    >
       {/*
         The link carries the accessible name, so the images are decorative:
         alt="" keeps them out of the accessibility tree and stops the name
@@ -57,6 +70,7 @@ const Logo = ({
         height={40}
         priority
       />
+      {children}
     </Link>
   );
 };

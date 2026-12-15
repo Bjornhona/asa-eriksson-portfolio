@@ -36,11 +36,19 @@ export default async function LocaleLayout({ children, params }: Props) {
           no main landmark at all and the skip link had nothing to target.
           tabIndex={-1} lets the skip link move focus here, not just scroll.
         */}
-        <main id="main-content" tabIndex={-1}>
+        {/*
+          `data-menu-inert` marks the regions the burger menu hides behind its
+          frosted overlay. The menu sets `inert` on them while it is open, so
+          Tab cannot walk into the page from behind it — the blur hides this
+          content visually but does nothing to the tab order.
+        */}
+        <main id="main-content" tabIndex={-1} data-menu-inert>
           {children}
         </main>
         <CursorGlow />
-        <AppFooter />
+        <div data-menu-inert>
+          <AppFooter />
+        </div>
       </div>
     </NextIntlClientProvider>
   );

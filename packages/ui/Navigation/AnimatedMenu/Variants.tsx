@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { sidebarVariants, sidebarVariantsReduced } from "@/lib/animations";
 import Navigation from "@/ui/Navigation/AnimatedMenu/Navigation";
@@ -16,6 +16,9 @@ interface VariantsProps {
    * `logoLabel` on Logo).
    */
   menuLabels?: { open: string; close: string };
+  /** Controlled: the header owns this so the logo can react to it too. */
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
 function buildHref(href: string, locale: string): string {
@@ -27,8 +30,9 @@ export default function Variants({
   navLinks,
   locale = "",
   menuLabels,
+  isOpen,
+  onOpenChange,
 }: VariantsProps) {
-  const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -36,7 +40,7 @@ export default function Variants({
   // The menu id has to be stable between server and client for aria-controls.
   const menuId = `primary-menu-${useId()}`;
 
-  const close = useCallback(() => setIsOpen(false), []);
+  const close = useCallback(() => onOpenChange(false), [onOpenChange]);
 
   // Escape closes and hands focus back to the toggle, so a keyboard user is
   // not dropped at the top of the document (WCAG 2.1.2 / 2.4.3).
@@ -46,13 +50,13 @@ export default function Variants({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
-      setIsOpen(false);
+      onOpenChange(false);
       toggleRef.current?.focus();
     };
 
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [isOpen]);
+  }, [isOpen, onOpenChange]);
 
   // Lock body scroll while the overlay covers the page. The scrollbar width is
   // compensated so the layout does not shift sideways as it disappears.
@@ -71,6 +75,24 @@ export default function Variants({
       body.style.overflow = previousOverflow;
       body.style.paddingRight = previousPaddingRight;
     };
+  }, [isOpen]);
+
+  /**
+   * The page behind the frosted overlay is only hidden visually — it stays
+   * focusable, so Tab would walk into the hero and the footer from behind the
+   * menu. Regions opt in by carrying `data-menu-inert`; marking them keeps
+   * this out of the layout's React tree, which is a different subtree from
+   * this component.
+   */
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const regions = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-menu-inert]")
+    );
+    regions.forEach((region) => region.setAttribute("inert", ""));
+
+    return () => regions.forEach((region) => region.removeAttribute("inert"));
   }, [isOpen]);
 
   // Move focus to the first link once the menu is open.
@@ -98,7 +120,7 @@ export default function Variants({
           Only the background is wiped. This used to be two clip-path layers:
           the second one wrapped the navbar's logo and title, so opening the
           menu revealed a duplicate logo on top of the real one. The real
-          header (Navbar) now simply sits above this background via z-index.
+          header sits above this background via z-index instead.
         */}
         <motion.div className={styles.background} variants={background} />
 
@@ -117,7 +139,7 @@ export default function Variants({
           isOpen={isOpen}
           controls={menuId}
           label={isOpen ? menuLabels?.close : menuLabels?.open}
-          toggle={() => setIsOpen((open) => !open)}
+          toggle={() => onOpenChange(!isOpen)}
         />
       </motion.nav>
     </div>

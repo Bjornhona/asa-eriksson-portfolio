@@ -6,10 +6,28 @@
   pointer-events: none;
 }
 
+/*
+ * Paint order inside the header's own stacking context (the header is z-50):
+ *
+ *   (no z-index)  social links, language selector  -> BEHIND the blur
+ *   60            .background, the frosted layer
+ *   61            the logo link (set in Navbar)    -> in front of the blur
+ *   62            the link list (set in Navigation)
+ *   63            .toggleContainer
+ *
+ * This only works while every one of those sits directly in the header's
+ * stacking context. Putting a z-index on an intermediate wrapper — as was
+ * briefly done to the NavbarMenu row — creates a nested stacking context that
+ * takes the blur with it, and the layer can no longer sit between the logo and
+ * the page behind it.
+ */
 .background {
   background-color: hsl(var(--color-background) / 0.7);
-  backdrop-filter: blur(8px);
+  /* Prefixed first, standard last. With the order reversed the CSS minifier
+     collapsed the pair and kept only the -webkit- form, which would have left
+     Chrome and Firefox with no blur at all. */
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   position: fixed;
   /* inset alone is enough. `width: 100vw` overflowed under a desktop
      scrollbar, and both it and `height: 100dvh` were redundant beside the
@@ -25,11 +43,33 @@
   visibility: hidden;
 }
 
-/* Only hint the compositor while the wipe is actually running. Framer does not
-   add will-change itself unless MotionGlobalConfig.WillChange is set. */
+/*
+ * Belt and braces for the opening direction: this flips in the same render as
+ * the `open`/`closed` class, so the frosted layer is guaranteed to be visible
+ * from frame one of the wipe rather than relying on Framer applying the
+ * variant's non-interpolatable `visibility` first.
+ *
+ * Closing is not affected: Framer's inline `visibility: visible` persists
+ * through the close animation (inline beats this stylesheet) and only becomes
+ * `hidden` via `transitionEnd`, once the wipe has finished.
+ */
 .open .background {
-  will-change: clip-path;
+  visibility: visible;
 }
+
+/*
+ * No `will-change` here, deliberately.
+ *
+ * A `will-change: clip-path` hint was tried as a compositor optimisation and
+ * it silently destroyed the frosted effect. Naming a property that induces a
+ * backdrop root — clip-path, filter, opacity, mask — in `will-change` makes
+ * the element its own backdrop root, so `backdrop-filter` has nothing behind
+ * it left to sample. The blur disappeared and only the 0.7-alpha tint
+ * remained, which looked like dimmed-but-readable page content.
+ *
+ * The same applies to adding `filter`, `opacity` or `mask` to this element or
+ * to any ancestor between it and the page content. Don't.
+ */
 
 .toggleContainer {
   border: none;

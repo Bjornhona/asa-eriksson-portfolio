@@ -49,6 +49,10 @@ const AppNavbar = () => {
       logoDarkModeSrc="/logo-light.svg"
       logoLabel={t("common.homeLink")}
       logoLink={locale ? `/${locale}` : "/"}
+      siteName="Åsa Eriksson"
+      // The home page already leads with the name in its hero, so there it
+      // only appears while the menu is open.
+      hideSiteNameUntilMenuOpen={pathname === "/"}
       navMenu={{
         ...navMenu,
         navLinks,

@@ -37,31 +37,65 @@ export const cardItem: Variants = {
 };
 
 /**
- * Menu easing — the same curve as fadeInUp/cardItem, so the menu feels like
- * the rest of the site. Open and close share one duration so the background
- * and the link list stay in step.
+ * Menu easing.
+ *
+ * The link list uses the site's usual curve. The circular wipe uses a gentler
+ * in-out curve, because the spring it replaced was overdamped (ζ=1.29) and so
+ * started slowly and eased out — a strong ease-out curve reads as much snappier
+ * than the original even at an identical duration.
  */
 const MENU_EASE = [0.22, 1, 0.36, 1] as const;
+const WIPE_EASE = [0.4, 0, 0.2, 1] as const;
 
-export const MENU_DURATION = 0.4;
+/**
+ * Perceived durations, measured from the springs this replaced.
+ *
+ * The old open spring (stiffness 15, Framer's default damping 10) ran for
+ * ~4.35s to full settle, but almost all of that was an invisible tail: the
+ * circle grows to a 2500px radius while the screen is covered far earlier.
+ * The circle is centred top-right, so the wipe visibly finishes once its
+ * radius reaches the bottom-left corner:
+ *
+ *     1440x900 desktop   needs r=1660px (66% of 2500)  -> covered at 0.73s
+ *     1280x800 laptop    needs r=1471px (59%)          -> covered at 0.62s
+ *      390x844 iPhone    needs r= 890px (36%)          -> covered at 0.37s
+ *
+ * 0.7s therefore reproduces what the old animation looked like on a desktop,
+ * which is where it was slowest and most visible. (For reference, 95% of the
+ * full 2500px radius was 1.77s — raise this if you want that instead.)
+ *
+ * The old close was a 0.4s delay followed by a fast spring (stiffness 400,
+ * damping 40) that collapsed 95% of the way in 0.24s: ~0.64s end to end, but
+ * with the first 0.4s spent sitting still. 0.6s of continuous motion matches
+ * the overall length without the pause that left an empty panel on screen.
+ *
+ * Both are plain numbers — tune them freely, nothing else needs changing.
+ */
+export const MENU_OPEN_DURATION = 0.7;
+export const MENU_CLOSE_DURATION = 0.6;
 
 export const navVariants: Variants = {
   open: {
     opacity: 1,
+    // Scaled to the wipe so links surface roughly as the circle sweeps past
+    // them: the last of five starts at 0.2 + 4x0.07 = 0.48s, inside the 0.7s
+    // sweep. These are the original values from main, which already suited a
+    // sweep of this length.
     transition: {
-      duration: MENU_DURATION,
+      duration: MENU_OPEN_DURATION,
       ease: MENU_EASE,
-      staggerChildren: 0.06,
-      delayChildren: 0.08,
+      staggerChildren: 0.07,
+      delayChildren: 0.2,
     },
   },
   closed: {
     opacity: 0,
-    // Leaves together with the background instead of ahead of it. The list
-    // used to start closing immediately while the background sat out a 0.4s
-    // delay, which left an empty panel on screen and then snapped shut.
+    // Leaves with the background rather than ahead of it. The list used to
+    // start closing immediately while the background sat out a 0.4s delay,
+    // which left an empty panel on screen and then snapped shut. Finishing a
+    // little before the wipe keeps the panel from looking empty as it closes.
     transition: {
-      duration: MENU_DURATION * 0.6,
+      duration: MENU_CLOSE_DURATION * 0.7,
       ease: MENU_EASE,
       staggerChildren: 0.03,
       staggerDirection: -1,
@@ -82,7 +116,7 @@ export const itemVariants: Variants = {
   closed: {
     y: 24,
     opacity: 0,
-    transition: { duration: MENU_DURATION * 0.6, ease: MENU_EASE },
+    transition: { duration: MENU_CLOSE_DURATION * 0.7, ease: MENU_EASE },
   },
   hover: {
     scale: 1.05,
@@ -99,17 +133,18 @@ export const itemVariants: Variants = {
  *
  * `visibility` flips through `transitionEnd` on close, so the blurred layer
  * stops being composited once it is no longer visible without the blur
- * popping away at the start of the close.
+ * popping away at the start of the close. `visible` is set at the start of the
+ * open variant, so the blur is live for the whole of both animations.
  */
 export const sidebarVariants: Variants = {
   open: {
     clipPath: "circle(2500px at calc(100vw - 25px) 32px)",
     visibility: "visible",
-    transition: { duration: MENU_DURATION, ease: MENU_EASE },
+    transition: { duration: MENU_OPEN_DURATION, ease: WIPE_EASE },
   },
   closed: {
     clipPath: "circle(0px at calc(100vw - 25px) 32px)",
-    transition: { duration: MENU_DURATION, ease: MENU_EASE },
+    transition: { duration: MENU_CLOSE_DURATION, ease: WIPE_EASE },
     transitionEnd: { visibility: "hidden" },
   },
 };

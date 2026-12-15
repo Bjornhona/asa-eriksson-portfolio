@@ -1,19 +1,21 @@
 "use client";
-// import { useState } from "react";
 import type { NavMenuProps } from "../../types";
 import ThemeToggle from "./ThemeToggle";
-// import Menu from "./Menu";
 import LanguageSelector from "./LanguageSelector";
 import SocialMediaLinks from "./SocialMediaLinks";
 import SafeDropdown from "../../SafeDropdown/SafeDropdown";
-// import BurgerMenu from "./BurgerMenu";
 import Variants from "../AnimatedMenu/Variants";
 
+interface NavbarMenuProps extends NavMenuProps {
+  isMenuOpen: boolean;
+  onMenuOpenChange: (open: boolean) => void;
+}
+
 /**
- * `children` is intentionally not part of this component any more. It used to
- * carry the navbar's logo and title straight into the menu's clip-path layer,
- * so opening the menu revealed a duplicate logo on top of the real one. The
- * real header stays visible via z-index instead.
+ * `children` is intentionally not part of this component. It used to carry the
+ * navbar's logo and title straight into the menu's clip-path layer, so opening
+ * the menu revealed a duplicate logo on top of the real one. The real header
+ * stays visible via z-index instead.
  */
 const NavbarMenu = ({
   modeSwitch,
@@ -23,16 +25,25 @@ const NavbarMenu = ({
   locale = "",
   onLocaleChange,
   menuLabels,
-}: NavMenuProps) => {
-  // const [menuOpen, setMenuOpen] = useState(false);
-  // const toggleMenu = () => setMenuOpen((prev) => !prev);
+  isMenuOpen,
+  onMenuOpenChange,
+}: NavbarMenuProps) => {
   const showLanguageSelector = languages.length > 1 && locale && onLocaleChange;
 
   return (
-    <>
-      {/* Above the menu background (z-index 60) so these controls stay visible
-          and clickable while the menu is open. */}
-      <div className="relative z-[61] flex items-center sm:gap-2 lg:gap-4 text-foreground mr-[-10px]">
+    <div className="flex items-center sm:gap-2 lg:gap-4 text-foreground mr-[-10px]">
+      {/*
+        No z-index on this row, deliberately. It briefly had `z-[61]` so these
+        controls would sit above the menu background, but that created a nested
+        stacking context which took the blur layer (z-60) inside it with them.
+        These controls belong *behind* the frosted overlay, like on main — so
+        they are `inert` while the menu is open instead, which also keeps them
+        out of the tab order.
+      */}
+      <div
+        className="flex items-center sm:gap-2 lg:gap-4"
+        inert={isMenuOpen}
+      >
         {modeSwitch && <ThemeToggle />}
 
         {socialMediaLinks.length > 0 && (
@@ -48,18 +59,18 @@ const NavbarMenu = ({
             />
           </SafeDropdown>
         )}
-
-        {/* {navLinks.length > 0 && <BurgerMenu onToggleMenu={toggleMenu} />} */}
-        {navLinks.length > 0 && (
-          <Variants
-            navLinks={navLinks}
-            locale={locale}
-            menuLabels={menuLabels}
-          />
-        )}
       </div>
-      {/* <Menu menuOpen={menuOpen} toggleMenu={toggleMenu} navLinks={navLinks} locale={locale} /> */}
-    </>
+
+      {navLinks.length > 0 && (
+        <Variants
+          navLinks={navLinks}
+          locale={locale}
+          menuLabels={menuLabels}
+          isOpen={isMenuOpen}
+          onOpenChange={onMenuOpenChange}
+        />
+      )}
+    </div>
   );
 };
 
