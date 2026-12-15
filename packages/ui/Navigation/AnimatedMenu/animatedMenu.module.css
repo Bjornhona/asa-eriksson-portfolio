@@ -2,73 +2,102 @@
    The link list handles this with `inert` instead, which also removes it from
    the tab order; a `.closed .list` rule used to live here but `styles.list`
    was never applied to the list, so it never did anything. */
-.closed .background {
+.closed .frost,
+.closed .wipe {
   pointer-events: none;
 }
 
 /*
  * Paint order inside the header's own stacking context (the header is z-50):
  *
- *   (no z-index)  social links, language selector  -> BEHIND the blur
- *   60            .background, the frosted layer
- *   61            the logo link (set in Navbar)    -> in front of the blur
+ *   (no z-index)  social links, language selector  -> BEHIND the overlay
+ *   59            .frost — blurs everything painted beneath it
+ *   60            .wipe  — the tint, carrying the circular reveal
+ *   61            the logo link (set in Navbar)    -> in front of the overlay
  *   62            the link list (set in Navigation)
  *   63            .toggleContainer
  *
  * This only works while every one of those sits directly in the header's
  * stacking context. Putting a z-index on an intermediate wrapper — as was
  * briefly done to the NavbarMenu row — creates a nested stacking context that
- * takes the blur with it, and the layer can no longer sit between the logo and
- * the page behind it.
+ * takes the overlay with it, and it can no longer sit between the logo and the
+ * page behind it.
  */
-.background {
-  background-color: hsl(var(--color-background) / 0.7);
-  /* Prefixed first, standard last. With the order reversed the CSS minifier
-     collapsed the pair and kept only the -webkit- form, which would have left
-     Chrome and Firefox with no blur at all. */
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+.frost,
+.wipe {
   position: fixed;
   /* inset alone is enough. `width: 100vw` overflowed under a desktop
      scrollbar, and both it and `height: 100dvh` were redundant beside the
      four offsets. */
   inset: 0;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Hidden until the open variant sets it, so the blurred full-viewport layer
-     is not composited while the menu is closed. The close animation restores
-     it via `transitionEnd`, not at the start of the animation. */
+  /* Neither layer is composited while the menu is shut. The open variant and
+     the `.open` rule below turn this on; the close animation restores it via
+     `transitionEnd`, not at the start of the animation. */
   visibility: hidden;
 }
 
 /*
+ * The blurred layer. Its geometry never changes — only `opacity` animates.
+ *
+ * Animating `clip-path` on this element is what caused the flicker: the
+ * browser had to re-sample and re-blur the whole viewport against a new clip
+ * region every frame. With fixed geometry and a static backdrop, the blurred
+ * result can be rasterised once and simply composited at varying alpha.
+ *
+ * Carries no background-color: the tint lives on .wipe, so the circular reveal
+ * still reads as a coloured sweep.
+ */
+.frost {
+  /* Prefixed first, standard last. With the order reversed the CSS minifier
+     collapsed the pair and kept only the -webkit- form, which would have left
+     Chrome and Firefox with no blur at all. */
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  z-index: 59;
+}
+
+/*
+ * The tint, and the only layer that animates clip-path. Deliberately has no
+ * backdrop-filter, no filter and no will-change — adding any of them here
+ * reintroduces the per-frame full-viewport blur recompute.
+ */
+.wipe {
+  background-color: hsl(var(--color-background) / 0.7);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*
  * Belt and braces for the opening direction: this flips in the same render as
- * the `open`/`closed` class, so the frosted layer is guaranteed to be visible
- * from frame one of the wipe rather than relying on Framer applying the
- * variant's non-interpolatable `visibility` first.
+ * the `open`/`closed` class, so both layers are guaranteed visible from frame
+ * one rather than relying on Framer applying the variant's non-interpolatable
+ * `visibility` first.
  *
  * Closing is not affected: Framer's inline `visibility: visible` persists
  * through the close animation (inline beats this stylesheet) and only becomes
- * `hidden` via `transitionEnd`, once the wipe has finished.
+ * `hidden` via `transitionEnd`, once the animation has finished.
  */
-.open .background {
+.open .frost,
+.open .wipe {
   visibility: visible;
 }
 
 /*
- * No `will-change` here, deliberately.
+ * No `will-change` on either layer, deliberately.
  *
  * A `will-change: clip-path` hint was tried as a compositor optimisation and
  * it silently destroyed the frosted effect. Naming a property that induces a
  * backdrop root — clip-path, filter, opacity, mask — in `will-change` makes
  * the element its own backdrop root, so `backdrop-filter` has nothing behind
- * it left to sample. The blur disappeared and only the 0.7-alpha tint
- * remained, which looked like dimmed-but-readable page content.
+ * it left to sample. The blur disappeared and only the tint remained, which
+ * looked like dimmed-but-readable page content.
  *
- * The same applies to adding `filter`, `opacity` or `mask` to this element or
- * to any ancestor between it and the page content. Don't.
+ * The same applies to adding `filter`, `opacity` or `mask` to any ancestor
+ * between .frost and the page content. `opacity` on .frost itself is fine —
+ * the backdrop is filtered first and the result is then composited at that
+ * alpha, which is exactly how the fade works.
  */
 
 .toggleContainer {

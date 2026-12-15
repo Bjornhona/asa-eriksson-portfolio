@@ -124,19 +124,44 @@ export const itemVariants: Variants = {
 };
 
 /**
- * Circular wipe for the menu background.
+ * The menu overlay is two layers, and the split is the whole point.
  *
- * A tween, not a spring. The previous `stiffness: 15` spring had a damping
- * ratio of 1.291 and took ~4.35s to settle — roughly 260 frames of clip-path
- * repaint over a full-viewport backdrop-filter layer, on every browser.
- * clip-path is expensive to animate, so frame count is the cost.
+ * `backdrop-filter` and an animated `clip-path` on the *same* element make the
+ * browser re-sample and re-blur the full viewport against a different clip
+ * region on every frame. That is what caused the flicker, on every browser.
+ * It was confirmed by accident: an earlier commit broke the blur outright (a
+ * `will-change` hint turned the layer into its own backdrop root) and the
+ * flicker vanished while the clip-path animation was untouched; restoring the
+ * blur brought it straight back.
  *
- * `visibility` flips through `transitionEnd` on close, so the blurred layer
- * stops being composited once it is no longer visible without the blur
- * popping away at the start of the close. `visible` is set at the start of the
- * open variant, so the blur is live for the whole of both animations.
+ * So the two effects are separated:
+ *
+ *   frost — full viewport, blurred, geometry never changes. Only `opacity`
+ *           animates, which the compositor can handle from a single cached
+ *           blurred snapshot because the backdrop behind it is static.
+ *   wipe  — the tint colour alone, no filter of any kind, carrying the
+ *           circular clip-path reveal.
+ *
+ * Composited together the resting state is identical to the single layer it
+ * replaces: blur plus a 0.7-alpha tint.
+ *
+ * `visibility` flips through `transitionEnd` on close so neither layer is
+ * composited at rest, without the blur popping away as the close begins.
  */
-export const sidebarVariants: Variants = {
+export const frostVariants: Variants = {
+  open: {
+    opacity: 1,
+    visibility: "visible",
+    transition: { duration: MENU_OPEN_DURATION, ease: WIPE_EASE },
+  },
+  closed: {
+    opacity: 0,
+    transition: { duration: MENU_CLOSE_DURATION, ease: WIPE_EASE },
+    transitionEnd: { visibility: "hidden" },
+  },
+};
+
+export const wipeVariants: Variants = {
   open: {
     clipPath: "circle(2500px at calc(100vw - 25px) 32px)",
     visibility: "visible",
@@ -165,7 +190,19 @@ export const itemVariantsReduced: Variants = {
   hover: {},
 };
 
-export const sidebarVariantsReduced: Variants = {
+/** Frost behaves the same under reduced motion, just faster. */
+export const frostVariantsReduced: Variants = {
+  open: { opacity: 1, visibility: "visible", transition: { duration: 0.15 } },
+  closed: {
+    opacity: 0,
+    transition: { duration: 0.15 },
+    transitionEnd: { visibility: "hidden" },
+  },
+};
+
+/** The wipe holds its clip-path fully open and fades instead, so there is no
+ *  sweeping motion at all. */
+export const wipeVariantsReduced: Variants = {
   open: {
     clipPath: "circle(2500px at calc(100vw - 25px) 32px)",
     opacity: 1,

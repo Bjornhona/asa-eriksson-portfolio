@@ -1,7 +1,12 @@
 "use client";
 import { useCallback, useEffect, useId, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { sidebarVariants, sidebarVariantsReduced } from "@/lib/animations";
+import {
+  frostVariants,
+  frostVariantsReduced,
+  wipeVariants,
+  wipeVariantsReduced,
+} from "@/lib/animations";
 import Navigation from "@/ui/Navigation/AnimatedMenu/Navigation";
 import MenuToggle from "@/ui/Navigation/AnimatedMenu/MenuToggle";
 import styles from "./animatedMenu.module.css";
@@ -105,9 +110,8 @@ export default function Variants({
     return () => cancelAnimationFrame(frame);
   }, [isOpen]);
 
-  const background = shouldReduceMotion
-    ? sidebarVariantsReduced
-    : sidebarVariants;
+  const frost = shouldReduceMotion ? frostVariantsReduced : frostVariants;
+  const wipe = shouldReduceMotion ? wipeVariantsReduced : wipeVariants;
 
   return (
     <div className="relative flex flex-none items-center w-[40px] h-[40px]">
@@ -117,12 +121,19 @@ export default function Variants({
         className={`relative w-[40px] h-[40px] ${isOpen ? styles.open : styles.closed}`}
       >
         {/*
-          Only the background is wiped. This used to be two clip-path layers:
-          the second one wrapped the navbar's logo and title, so opening the
-          menu revealed a duplicate logo on top of the real one. The real
-          header sits above this background via z-index instead.
+          Two layers on purpose — see the variants in animations.ts. The blur
+          never changes shape (it only fades), and the circular clip-path
+          reveal rides on a plain tinted layer above it. Animating clip-path on
+          the blurred element itself forced a full-viewport re-blur every frame,
+          which is what made the menu flicker.
+
+          Neither layer wraps the logo. An early version wrapped the navbar's
+          logo and title in a second clip-path layer, which revealed a
+          duplicate logo over the real one on open; the real header sits above
+          both of these via z-index instead.
         */}
-        <motion.div className={styles.background} variants={background} />
+        <motion.div className={styles.frost} variants={frost} />
+        <motion.div className={styles.wipe} variants={wipe} />
 
         <Navigation
           id={menuId}
