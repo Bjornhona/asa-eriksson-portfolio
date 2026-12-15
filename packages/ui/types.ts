@@ -8,11 +8,16 @@ export interface NavLinkProps {
   icon: LucideIcon;
 }
 export interface NavMenuProps {
-  children?: React.ReactNode;
   languages: string[];
   socialMediaLinks: { type: SocialMediaLinkType; href: string }[];
   modeSwitch: boolean;
   navLinks: NavLinkProps[];
   locale?: string;
   onLocaleChange?: (locale: string) => void;
+  /**
+   * Localised accessible names for the menu toggle. Supplied by the app so
+   * this package needs no i18n dependency — the same approach as Logo's
+   * `logoLabel`.
+   */
+  menuLabels?: { open: string; close: string };
 }

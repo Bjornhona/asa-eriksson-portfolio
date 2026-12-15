@@ -3,11 +3,8 @@ import { useTranslations } from "next-intl";
 import { useRouter, usePathname as useNextPathname } from "next/navigation";
 import { getPathname } from "@/i18n/navigation";
 import { locales, defaultLocale } from "@/i18n/config";
-import { Navbar,  } from "@/ui";
+import { Navbar } from "@/ui";
 import { navMenu } from "./navMenu";
-import { Logo } from "@/ui";
-import { fadeInUp } from "@/lib/animations";
-import { motion } from "framer-motion";
 import { NavLinkProps } from "@/ui/types";
 
 /** Strip locale prefix from pathname to get internal path (e.g. /en/about → /about) */
@@ -57,20 +54,12 @@ const AppNavbar = () => {
         navLinks,
         locale,
         onLocaleChange,
+        menuLabels: {
+          open: t("common.menuOpen"),
+          close: t("common.menuClose"),
+        },
       }}
-    >
-      <div className="flex flex-row items-center gap-2">
-        <Logo
-          logoSrc={"/logo-dark.svg"}
-          logoDarkModeSrc={"/logo-light.svg"}
-          logoLabel={t("common.homeLink")}
-          logoLink={`/${locale}`}
-        />
-        <motion.h5 className="mt-2" variants={fadeInUp}>
-          Åsa Eriksson
-        </motion.h5>
-      </div>
-    </Navbar>
+    />
   );
 };
 

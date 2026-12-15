@@ -1,28 +1,37 @@
-/* When closed, overlay elements must not capture clicks - only the toggle should */
-.closed .background,
-.closed .list {
+/* When closed, the overlay must not capture clicks - only the toggle should.
+   The link list handles this with `inert` instead, which also removes it from
+   the tab order; a `.closed .list` rule used to live here but `styles.list`
+   was never applied to the list, so it never did anything. */
+.closed .background {
   pointer-events: none;
 }
 
 .background {
   background-color: hsl(var(--color-background) / 0.7);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100vw;
-  height: 100dvh;
+  /* inset alone is enough. `width: 100vw` overflowed under a desktop
+     scrollbar, and both it and `height: 100dvh` were redundant beside the
+     four offsets. */
+  inset: 0;
   z-index: 60;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: backdrop-filter 0.2s ease-out;
+  /* Hidden until the open variant sets it, so the blurred full-viewport layer
+     is not composited while the menu is closed. The close animation restores
+     it via `transitionEnd`, not at the start of the animation. */
+  visibility: hidden;
+}
+
+/* Only hint the compositor while the wipe is actually running. Framer does not
+   add will-change itself unless MotionGlobalConfig.WillChange is set. */
+.open .background {
+  will-change: clip-path;
 }
 
 .toggleContainer {
-  outline: none;
   border: none;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -35,7 +44,18 @@
   height: 40px;
   border-radius: 50%;
   background: transparent;
-  z-index: 61;
+  /* Above .background (60) and the link list (62) so the toggle stays
+     clickable while the menu is open. */
+  z-index: 63;
   color: hsl(var(--foreground));
   padding: var(--space-3);
+}
+
+/* This was `outline: none` with no replacement, which left the toggle with no
+   visible keyboard focus (WCAG 2.4.7). The global :focus-visible baseline in
+   globals.css could not help: CSS Modules compile to a separate chunk that
+   loads after it, so at equal specificity this file won. */
+.toggleContainer:focus-visible {
+  outline: 2px solid hsl(var(--color-focus-ring));
+  outline-offset: 2px;
 }
