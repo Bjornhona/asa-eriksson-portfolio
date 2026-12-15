@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import Logo from "../Logo/Logo";
 import NavbarMenu from "./Menu/NavbarMenu";
@@ -47,6 +48,29 @@ const Navbar = ({
 }: NavbarProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const pathname = usePathname();
+
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
+
+  /**
+   * Safety net: close on any route change, so no link can ever leave the menu
+   * open behind the new page. The menu's own links already close it on click,
+   * but anything added later — or a browser back/forward — gets this for free.
+   *
+   * Adjusted during render rather than in an effect. This is React's
+   * documented pattern for resetting state when a value changes: it re-renders
+   * immediately, before the browser paints, so the menu is never shown open on
+   * the new route for a frame.
+   *
+   * It does not cover clicking the logo while already on the page it points
+   * at — the pathname does not change, so this never triggers. That is why the
+   * logo also closes the menu directly via onClick.
+   */
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setIsMenuOpen(false);
+  }
 
   const showSiteName = !hideSiteNameUntilMenuOpen || isMenuOpen;
 
@@ -64,6 +88,10 @@ const Navbar = ({
           logoDarkModeSrc={logoDarkModeSrc}
           logoLabel={logoLabel}
           logoLink={logoLink}
+          // Closes with the normal animation. Needed in its own right because
+          // clicking the logo while already on the home page does not change
+          // the pathname, so the route-change effect above never fires.
+          onClick={closeMenu}
         >
           {siteName && (
             <motion.span

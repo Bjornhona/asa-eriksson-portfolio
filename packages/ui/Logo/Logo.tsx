@@ -22,6 +22,8 @@ export interface LogoProps {
    * (WCAG 2.5.3 Label in Name).
    */
   children?: React.ReactNode;
+  /** Fired when the link is activated, by pointer or keyboard. */
+  onClick?: () => void;
 }
 
 /** `logoLink` defaults to the site root rather than "#", so a call site that
@@ -34,6 +36,7 @@ const Logo = ({
   logoLabel,
   logoAlt,
   children,
+  onClick,
 }: LogoProps) => {
   const accessibleName = logoLabel ?? logoAlt ?? "Home";
 
@@ -42,6 +45,7 @@ const Logo = ({
       href={logoLink}
       className="flex items-center gap-2 ml-[-10px] min-w-0"
       aria-label={accessibleName}
+      onClick={onClick}
     >
       {/*
         The link carries the accessible name, so the images are decorative:
